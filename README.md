@@ -81,4 +81,4 @@ Every number traces to a source listed in chapter 00 and in `data/raw/PROVENANCE
 
 ## Sources and honesty notes
 
-Data: MIT Election Lab, official party division tables, FEC, Clerk of the House data via published tables, and attributed October 2026 forecast reports. See `BUILD_REPORT.md` for exactly what I used, what failed, what was approximated, and what was cut.
+Data: MIT Election Lab, official party division tables, FEC, Clerk of the House data via published tables, and attributed October 2026 forecast reports. See [`BUILD_REPORT.md`](https://github.com/jwavalosq/us-elections-midterm-effect/blob/main/BUILD_REPORT.md) for exactly what I used, what failed, what was approximated, and what was cut.
