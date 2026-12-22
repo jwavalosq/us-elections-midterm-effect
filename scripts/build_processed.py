@@ -60,7 +60,9 @@ VEP = {
     2000: 54.24, 2004: 60.13, 2008: 61.60, 2012: 58.05, 2016: 59.18,
     2020: 65.28, 2024: 64.30,
 }
-MIDTERM_VEP = {2014: 36.7, 2018: 50.1, 2022: 46.1}
+# 2026 turnout is a preliminary University of Florida Election Lab based
+# estimate of about 49.1 percent, not an official final figure.
+MIDTERM_VEP = {2014: 36.7, 2018: 50.1, 2022: 46.1, 2026: 49.1}
 
 rows = []
 for year in sorted(nat_total.index):
@@ -222,6 +224,10 @@ sen_div = pd.DataFrame([
     (117, "2021-2023", 48, 50, 2, 0, "D (VP tiebreak)"),
     (118, "2023-2025", 48, 49, 3, 0, "D (caucus)"),
     (119, "2025-2027", 45, 53, 2, 0, "R"),
+    # 120th Congress, from the November 3, 2026 midterm results. The dem
+    # column counts Democrats only, so 54 Democrats plus 2 independents
+    # caucusing with them gives a Democratic caucus of 56. See PROVENANCE.
+    (120, "2027-2029", 54, 44, 2, 0, "D"),
 ], columns=["congress", "years", "dem", "rep", "other", "vacant", "majority"])
 sen_div.to_csv(os.path.join(PROC, "senate_division.csv"), index=False)
 
@@ -241,17 +247,21 @@ house_div = pd.DataFrame([
     (115, "2017-2019", 194, 241, 0, 0, "R"), (116, "2019-2021", 235, 199, 1, 0, "D"),
     (117, "2021-2023", 222, 213, 0, 0, "D"), (118, "2023-2025", 212, 222, 0, 1, "R"),
     (119, "2025-2027", 215, 219, 0, 1, "R"),
+    # 120th Congress, from the November 3, 2026 midterm results. See
+    # PROVENANCE for sources and the certification status note.
+    (120, "2027-2029", 260, 175, 0, 0, "D"),
 ], columns=["congress", "years", "dem", "rep", "other", "vacant", "majority"])
 house_div.to_csv(os.path.join(PROC, "house_division.csv"), index=False)
 
 # ------------------------------------------------------------- midterm table
-# Presidents and their party at each midterm (1978 to 2022).
+# Presidents and their party at each midterm (1978 to 2026).
 PRES = {1978: ("Jimmy Carter", "D"), 1982: ("Ronald Reagan", "R"),
         1986: ("Ronald Reagan", "R"), 1990: ("George H. W. Bush", "R"),
         1994: ("Bill Clinton", "D"), 1998: ("Bill Clinton", "D"),
         2002: ("George W. Bush", "R"), 2006: ("George W. Bush", "R"),
         2010: ("Barack Obama", "D"), 2014: ("Barack Obama", "D"),
-        2018: ("Donald Trump", "R"), 2022: ("Joe Biden", "D")}
+        2018: ("Donald Trump", "R"), 2022: ("Joe Biden", "D"),
+        2026: ("Donald Trump", "R")}
 # Congress number for the Congress seated after a November election year.
 # Election year Y seats the Congress that begins the following January.
 def congress_after(election_year):
@@ -260,6 +270,16 @@ def congress_after(election_year):
 house_idx = seats.set_index("year")
 sen_idx = sen_div.set_index("congress")
 house_div_idx = house_div.set_index("congress")
+# Counting note for 2026: house_before and senate_before are the president
+# party seats in the Congress before the midterm, per the division tables.
+# The 119th Congress division table shows House Republicans 219, Democrats
+# 215, and 1 vacant, so the 2026 House change for the president party is
+# 175 minus 219, which is -44, while Democrats net +45, from 215 to 260.
+# The 2024 election result itself was Republicans 220, Democrats 215, with
+# one vacancy at convening in the division table. In the Senate, the
+# Democratic caucus went from 47 (45 Democrats plus 2 independents) to 56
+# (54 Democrats plus 2 independents), a gain of 9, matching the Republican
+# change of 44 minus 53, which is -9.
 # House before/after use the official party-division table (Clerk of the
 # House via Wikipedia), not the mirror aggregation, because the mirror
 # misses 10 seats in 1996 and differs by up to 4 seats in 2010. The mirror
@@ -347,6 +367,11 @@ shutdowns = pd.DataFrame([
 shutdowns.to_csv(os.path.join(PROC, "shutdowns.csv"), index=False)
 
 # ------------------------------------------------------------------ 2026 data
+# stakes_2026, forecasts_2026, and polls_2026 are the pre-election record
+# from October and November 2, 2026. They are kept untouched in the
+# December 21, 2026 results update, so forecasts can be compared with what
+# actually happened. The 2026 results live in the division tables and the
+# midterm history table above, with sources in data/raw/PROVENANCE.md.
 stakes = pd.DataFrame([
     ("House", 435, "Republican", 218, 214, 1, 2,
      "Democrats need a net gain of 4 seats to reach 218. Republicans can afford a net loss of 1 seat and still hold 218. The 1 independent, Kevin Kiley of California, caucuses with Republicans, giving a working Republican margin of 219 to 214."),

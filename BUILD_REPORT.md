@@ -5,7 +5,124 @@ Built: November 2, 2026 (local build only, nothing published, pushed,
 posted, or signed into).
 Folder: ~/workspace/us-elections-midterm-effect/
 
-## What was delivered
+## December 21, 2026 update: November 2026 results added
+
+This section records the results update. The sections below it describe
+the original November 2, 2026 build and are kept as the build record.
+Where a number below says 12 midterms, 1978 to 2022, or results pending,
+that was true of the original build. The current project includes 2026.
+
+What I changed:
+
+- `data/processed/midterm_history.csv` now has 13 midterms, 1978 to
+  2026. The new row is exactly: 2026, Donald Trump, R, 219, 175, -44,
+  53, 44, -9, True, False, 49.1.
+- `data/processed/house_division.csv` gained the 120th Congress row:
+  120, 2027-2029, 260, 175, 0, 0, D.
+- `data/processed/senate_division.csv` gained the 120th Congress row:
+  120, 2027-2029, 54, 44, 2, 0, D. The dem column excludes independents,
+  matching the existing convention, so the Democratic caucus is 54 plus
+  2 independents, which is 56.
+- `scripts/build_processed.py` now generates those rows, so the data
+  rebuilds from the script. Rerunning it changed only the three CSVs
+  above. `forecasts_2026.csv`, `stakes_2026.csv`, and `polls_2026.csv`
+  are byte identical to the pre election versions. The October 2026
+  forecasts and scenarios were kept untouched and labeled as the pre
+  election record.
+- `scripts/build_notebooks.py` was edited and the notebooks were
+  regenerated from it, so script and notebooks stay in sync. Notebooks
+  00, 02, 04, and 05 carry new text. Notebooks 01 and 03 are unchanged
+  in content. Presidential history findings, including the wrong winner
+  elections of 2000 and 2016, were not changed.
+- Charts regenerated with 2026 in the data: c02_house_change,
+  c02_senate_change, c02_house_seats_time, c02_senate_seats_time, and
+  c05_history_vs_2026, in both `charts/` and `docs/charts/`. The c05
+  chart now shows, for both chambers, the majority line, the October
+  2026 forecast categories, the all toss-ups Democratic case, and the
+  actual result. The c04 charts stay as the pre election record.
+- `README.md`, `docs/index.html`, and `data/raw/PROVENANCE.md` were
+  updated with the results, the recomputed headlines, and the sources.
+
+The verified 2026 results used, exactly:
+
+- All races called. Last House races: Louisiana runoffs, December 12,
+  2026, called by the Associated Press for Republicans, Firment in
+  LA-05 and Miguez in LA-06, a Republican flip.
+- Final House: Democrats 260, Republicans 175.
+- Final Senate: Democratic caucus 56 (54 Democrats plus 2 independents
+  caucusing with them), Republicans 44.
+- Democrats flipped both chambers. Republicans entered holding a
+  trifecta and lost it.
+- Senate: 35 seats up, Democrats won 22, Republicans won 13, net
+  Democratic gain of 9, flipping North Carolina, South Carolina, Ohio,
+  Kansas, Maine, Alaska, Mississippi, Texas, and Iowa.
+- House popular vote, unofficial Cook Political Report tally: Democrats
+  56.3 percent (67,260,538 votes), Republicans 42.1 percent (50,318,121
+  votes). FEC certified national totals were not yet available as of
+  December 21, 2026, so this is labeled unofficial everywhere.
+- Turnout: preliminary estimate of about 49.1 percent of the voting
+  eligible population, based on University of Florida Election Lab
+  reporting. Labeled preliminary, not official.
+- Governors: Democrats 30, Republicans 20. Democrats won 24 of 36 races.
+- Status stated plainly in the project: all races called, state
+  certification largely complete, FEC certified national vote totals
+  not yet published.
+
+Counting definition, documented so the numbers reconcile:
+house_before and senate_before are the president party seats in the
+Congress before the midterm, per the division tables. The 119th
+Congress table shows House Republicans 219, Democrats 215, and 1 vacant,
+and Senate Republicans 53, Democrats 45, and 2 other. The 2024 election
+result was Republicans 220, Democrats 215, with one vacancy at convening
+in the division table. So the president party House change is 175 minus
+219, which is minus 44, while Democrats net plus 45, from 215 to 260.
+In the Senate the Democratic caucus went from 47 to 56, a gain of 9,
+matching the Republican change of minus 9.
+
+Recomputed headlines, 1978 to 2026, 13 midterms: president party lost
+House seats in 11 of 13, average change minus 22.92 (average loss 22.9),
+median change minus 15. Senate: gained 3, even 2, lost 8, average
+change minus 3.69. Trifectas: 7 entered, 6 lost, only Carter in 1978
+kept his, and only 2002 created one. Worst House losses: 2010 minus 64,
+1994 minus 54, 2026 minus 44, third worst. The old 1978 to 2022
+findings are preserved in the project labeled as historical.
+
+Forecast versus actual, with forecasts untouched: Cook House ratings as
+reported October 30, 2026, were 222 Democratic categories, 195
+Republican categories, and 18 toss-ups. Even if all toss-ups had gone
+Democratic, the total would have been 240. The actual 260 Democrats
+exceeded that case by 20 seats. Cook Senate ratings as reported October
+6, 2026, were 47 Democratic aligned, 46 Republican, and 7 toss-ups. Even
+if all toss-ups had gone Democratic, the total would have been 54. The
+actual Democratic caucus of 56 exceeded that case by 2 seats. Democrats
+needed a net gain of 4 in each chamber and got far more in both.
+
+Sources cited in `data/raw/PROVENANCE.md`: Cook Political Report,
+December 15, 2026; National Association of Counties analysis following
+the Associated Press; Associated Press final calls of December 12, 2026,
+as reported; and the turnout and popular vote caveat sources listed
+there, with full URLs.
+
+Uncertainty that remains: the House popular vote is an unofficial tally
+until the FEC publishes certified national totals. Turnout at about 49.1
+percent is a preliminary estimate and may be revised. Seat counts are
+final as calls, with state certification largely complete, and the
+120th Congress composition can still move with vacancies, special
+elections, or party switches after convening.
+
+Verification for this update: `scripts/build_processed.py` reran clean
+and changed only the three intended CSVs. `scripts/build_notebooks.py`
+regenerated the notebooks, and notebooks 00, 02, 04, and 05 were
+re-executed end to end with the `us-elections` kernel with zero cell
+errors. Notebooks 01 and 03 kept their executed outputs and also show
+zero cell errors, so all 6 notebooks have zero errors. Notebook outputs
+print the recomputed averages (House minus 22.9, Senate minus 3.69) and
+the forecast versus actual gaps (20 House seats and 2 Senate seats
+beyond the all toss-ups Democratic cases). Only the five intended chart
+files changed in `charts/`, and copies were placed in `docs/charts/`.
+The em-dash check across project files returned zero matches.
+
+## What was delivered in the original November 2, 2026 build
 
 - 6 Jupyter notebooks in `notebooks/`, each with a top pip install cell,
   each executed end to end with zero cell errors, using the `us-elections`
@@ -128,8 +245,10 @@ c05_history_vs_2026.
    district by district list, because individual race ratings change
    frequently and the aggregate is what the secondary reports verified.
 4. **Governor toss-up count.** Cut for the reason in item 8 above.
-5. **A single 2026 prediction.** Cut by design. The project presents
-   scenarios neutrally and labels the results section as pending.
+5. **A single 2026 prediction.** Cut by design. In the original build
+   the project presented scenarios neutrally and labeled the results
+   section as pending. In the December 21, 2026 update the results were
+   filled in and the scenarios were kept as the pre election record.
 
 ## What could not be verified
 
@@ -146,5 +265,8 @@ c05_history_vs_2026.
 ## Em-dash check
 
 The em-dash character is banned from this project. Every project file
-was checked before finishing. Result: zero matches (excluding the
-virtual environment directory, which is not project content).
+was checked before finishing the original build. Result: zero matches
+(excluding the virtual environment directory, which is not project
+content). The check was run again for the December 21, 2026 update,
+including README.md and docs/index.html, with the same result. See the
+verification line in the update section above.

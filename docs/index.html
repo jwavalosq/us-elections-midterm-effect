@@ -22,13 +22,14 @@
 <body>
 
 <h1>US Elections: The Midterm Effect</h1>
-<p class="lede">I built this project the day before an election, on November 2, 2026. Every two years, halfway through a president's term, Americans vote again. Those midterms almost always cost the president's party seats, and that loss changes what the president can actually do. I wanted to measure how big that loss usually is, and what it changes in practice.</p>
+<p class="lede">Every two years, halfway through a president's term, Americans vote again. Those midterms almost always cost the president's party seats, and that loss changes what the president can actually do. In November 2026, it cost Republicans both chambers.</p>
 <div class="callout">
-<p><strong>Read this first: no November 2026 results exist yet.</strong> I built this on November 2, 2026. The midterm election is on November 3, 2026, the next day. No results exist yet, and I do not invent any. Chapter 4 covers what is at stake, forecasts from named sources with dates, and scenarios for each outcome, plus a results section clearly labeled as pending, ready to fill in after November 3. No scenario here is presented as a prediction.</p>
+<p><strong>Updated December 21, 2026, with the results.</strong> I first built this project on November 2, 2026, the day before the election, with forecasts and scenarios and a results section labeled as pending. All races have now been called. The last House races, the Louisiana runoffs of December 12, 2026, were called by the Associated Press for Republicans. State certification is largely complete, but the Federal Election Commission has not yet published certified national vote totals, so the House popular vote here is labeled unofficial and turnout is labeled preliminary. The October 2026 forecasts and the pre election scenarios are kept exactly as they were, so you can compare what was expected with what actually happened.</p>
+<p><strong>The headline:</strong> Democrats flipped both chambers. House: <span class="stat">260 to 175</span>. Senate Democratic caucus: <span class="stat">56 to 44</span>. Republicans entered holding a trifecta and lost it.</p>
 </div>
 <p>
   <a class="btn" href="https://github.com/jwavalosq/us-elections-midterm-effect">View the code on GitHub</a>
-  <a class="btn light" href="https://github.com/jwavalosq/us-elections-midterm-effect#how-to-run-it-yourself">How to run it</a>
+  <a class="btn light" href="https://github.com/jwavalosq/us-elections-midterm-effect#how-to-run-it">Run it in Google Colab</a>
 </p>
 
 <h2>Chapter 1: Presidential elections, 1976 to 2024</h2>
@@ -40,15 +41,19 @@
 <img src="charts/c01_swing_states.png" alt="Swing states over time">
 <p class="caption">States decided by under 5 points in each election.</p>
 
-<h2>Chapter 2: Midterms, 1978 to 2022</h2>
-<p>The president's party lost House seats in <span class="stat">10 of 12</span> midterms, by an average of 21.2 seats and a median of 14 seats. The exceptions were 1998 (Democrats gained 5) and 2002 (Republicans gained 8). In the Senate, the president's party gained seats in 3 midterms, broke even in 2, and lost seats in 7, for an average loss of 3.25 seats. Six presidents entered a midterm holding a trifecta, and five of the six lost it. The exception was Jimmy Carter in 1978. The only midterm that created a trifecta was 2002.</p>
+<h2>Chapter 2: Midterms, 1978 to 2026</h2>
+<p>The president's party lost House seats in <span class="stat">11 of 13</span> midterms from 1978 to 2026, by an average change of minus 22.92 seats and a median change of minus 15 seats. The exceptions are still 1998 (Democrats gained 5) and 2002 (Republicans gained 8). The worst House losses are 2010 at minus 64, 1994 at minus 54, and 2026 at minus 44, the third worst. In the Senate, the president's party gained seats in 3 midterms, broke even in 2, and lost seats in 8, for an average change of minus 3.69 seats. Seven presidents entered a midterm holding a trifecta, and six of the seven lost it. The only one who kept it was Jimmy Carter in 1978. The only midterm that created a trifecta was 2002. For the record, the historical 1978 to 2022 findings were 10 House losses in 12 midterms, an average loss of 21.2 seats, and six trifectas entered with five lost.</p>
 <img src="charts/c02_house_change.png" alt="House seat change by midterm">
-<p class="caption">House seat change for the president's party, each midterm.</p>
+<p class="caption">House seat change for the president's party, each midterm, 1978 to 2026. The 2026 bar is minus 44.</p>
 <img src="charts/c02_senate_change.png" alt="Senate seat change by midterm">
-<p class="caption">Senate seat change for the president's party, each midterm.</p>
+<p class="caption">Senate seat change for the president's party, each midterm, 1978 to 2026. The 2026 bar is minus 9.</p>
+<img src="charts/c02_house_seats_time.png" alt="House seats by party over time">
+<p class="caption">House seats by party, 1977 to 2029. The last point is the 120th Congress: 260 Democrats, 175 Republicans.</p>
+<img src="charts/c02_senate_seats_time.png" alt="Senate seats by party over time">
+<p class="caption">Senate seats by party, 1977 to 2029. The last point is 54 Democrats and 44 Republicans, plus 2 independents caucusing with Democrats, for a caucus of 56.</p>
 
 <h2>Chapter 3: What a midterm actually changes</h2>
-<p>Presidents veto more when Congress is controlled by the other party: Ronald Reagan vetoed 78 bills and George H. W. Bush 44, while George W. Bush and Barack Obama vetoed 12 each. Executive orders are the workaround presidents use when Congress will not act, but they can be reversed by the next president. Federal judges need Senate confirmation, so losing the Senate slows confirmations. There have been six major shutdowns since 1995, totaling 123 days, and two of them happened under a unified government, which shows shutdowns are not only a divided government phenomenon. Where the numbers stop proving cause, I say so.</p>
+<p>Presidents veto more when Congress is controlled by the other party: Ronald Reagan vetoed 78 bills and George H. W. Bush 44, while George W. Bush and Barack Obama vetoed 12 each. Executive orders are the workaround presidents use when Congress will not act, but they can be reversed by the next president. Federal judges need Senate confirmation, so losing the Senate slows confirmations. There have been six major shutdowns since 1995, totaling 123 days, and two of them happened under a unified government, which shows shutdowns are not only a divided government phenomenon. Where the numbers stop proving cause, the project says so.</p>
 <img src="charts/c03_vetoes.png" alt="Vetoes by president">
 <p class="caption">Vetoes by president.</p>
 <img src="charts/c03_executive_orders.png" alt="Executive orders by president">
@@ -58,31 +63,30 @@
 <img src="charts/c03_shutdowns.png" alt="Shutdowns since 1995">
 <p class="caption">Major shutdowns since 1995, 123 days in total.</p>
 
-<h2>Chapter 4: November 2026, what is at stake</h2>
-<p>The House has 218 seated Republicans, 214 seated Democrats, 1 independent who caucuses with Republicans, and 2 vacant seats, for a working margin of 219 to 214. Democrats need a net gain of 4 seats to reach 218. Thirty five Senate seats are up, 22 held by Republicans and 13 by Democrats, and Democrats need a net gain of 4 for a majority. Thirty six governorships are up, 18 held by each party. The latest forecasts, all labeled with source and date in chapter 04, include Cook Political Report House ratings of October 30, 2026 (222 Democratic categories, 195 Republican categories, 18 toss-ups) and Cook Senate ratings of October 6, 2026 (47 Democratic aligned, 46 Republican, 7 toss-ups). I present scenarios for the rest of the Trump term, which ends January 20, 2029, neutrally: a held trifecta, a Democratic House, a Democratic Senate, and split outcomes. None is presented as expected.</p>
+<h2>Chapter 4: November 2026, what was at stake and what actually happened</h2>
+<p>Going in, the House had 218 seated Republicans, 214 seated Democrats, 1 independent who caucused with Republicans, and 2 vacant seats, for a working margin of 219 to 214. Democrats needed a net gain of 4 seats to reach 218. Thirty five Senate seats were up, 22 held by Republicans and 13 by Democrats, and Democrats needed a net gain of 4 for a majority. Thirty six governorships were up, 18 held by each party. The October 2026 forecasts, all labeled with source and date in chapter 04 and kept untouched, include Cook Political Report House ratings of October 30, 2026 (222 Democratic categories, 195 Republican categories, 18 toss-ups) and Cook Senate ratings of October 6, 2026 (47 Democratic aligned, 46 Republican, 7 toss-ups). The pre election scenarios for the rest of the Trump term, which ends January 20, 2029, were presented neutrally. The outcome that actually happened was the Democratic House and Democratic Senate scenario.</p>
+<p><strong>What actually happened.</strong> Democrats flipped both chambers. Final House: Democrats <span class="stat">260</span>, Republicans <span class="stat">175</span>. Final Senate: Democratic caucus <span class="stat">56</span> (54 Democrats plus 2 independents), Republicans <span class="stat">44</span>. Of the 35 Senate seats up, Democrats won 22 and Republicans won 13, a net Democratic gain of 9, flipping North Carolina, South Carolina, Ohio, Kansas, Maine, Alaska, Mississippi, Texas, and Iowa. Democrats hold 30 governorships to 20 for Republicans, after winning 24 of the 36 races. The House popular vote on the unofficial Cook Political Report tally is Democrats 56.3 percent (67,260,538 votes) and Republicans 42.1 percent (50,318,121 votes). That tally is unofficial because FEC certified national totals are not yet available. Turnout is a preliminary estimate of about 49.1 percent of the voting eligible population, based on University of Florida Election Lab reporting, not an official final figure.</p>
+<p><strong>Forecast versus actual.</strong> Even if all 18 Cook House toss-ups had gone Democratic, the Democratic total would have been 240. The actual result was 260, which is 20 seats beyond that case. Even if all 7 Cook Senate toss-ups had gone Democratic, the Democratic aligned total would have been 54. The actual Democratic caucus is 56, which is 2 seats beyond that case. The forecasts got the direction right and the size wrong. Democrats needed a net gain of 4 in each chamber and got far more in both.</p>
 <img src="charts/c04_house_now.png" alt="House composition now">
-<p class="caption">The House going into November 2026.</p>
+<p class="caption">The House going into November 2026, the pre election starting point.</p>
 <img src="charts/c04_senate_up.png" alt="Senate seats up in 2026">
 <p class="caption">Senate seats on the ballot in 2026.</p>
 <img src="charts/c04_cook_house.png" alt="Cook House ratings">
-<p class="caption">Cook House ratings, October 30, 2026, as reported.</p>
+<p class="caption">Cook House ratings, October 30, 2026, as reported. Pre election forecast, kept untouched. Actual result: 260 Democrats.</p>
 <img src="charts/c04_cook_senate.png" alt="Cook Senate ratings">
-<p class="caption">Cook Senate ratings, October 6, 2026, as reported.</p>
+<p class="caption">Cook Senate ratings, October 6, 2026, as reported. Pre election forecast, kept untouched. Actual Democratic caucus: 56.</p>
 
-<h2>Chapter 5: What to watch</h2>
-<p>When the results land, I will read them against this history: did the president's party lose the usual number of seats, or beat the pattern? Did a trifecta survive, or fall, as it has in five of six cases? Did the forecast categories hold, or did the toss-ups break one way? Chapter 05 has my update checklist: fill in official results, add a 2026 row to the midterm history table, recompute the averages, and keep the October 2026 forecasts untouched so the project stays an honest pre-election record.</p>
+<h2>Chapter 5: What happened, and what to watch next</h2>
+<p>Read the results against this history: the president party lost far more than the usual number of seats, minus 44 in the House against an average of minus 22.92, and minus 9 in the Senate against an average of minus 3.69. The trifecta fell, as it now has in six of seven cases since 1978. The forecast categories did not hold as a ceiling: the actual result landed beyond the all toss-ups Democratic case in both chambers. Chapter 05 has my closing read, what I updated on December 21, 2026, and what to watch next, starting with the FEC certified national vote totals and the final turnout figure.</p>
 <img src="charts/c05_history_vs_2026.png" alt="History vs 2026">
-<p class="caption">The historical pattern, against the 2026 starting point.</p>
+<p class="caption">What Democrats needed, what the October 2026 forecast categories showed, and what actually happened, in both chambers.</p>
 
-<h2>How to run it yourself</h2>
-<p>You can run every notebook yourself, in Google Colab or on your own machine. The steps are in the <a href="https://github.com/jwavalosq/us-elections-midterm-effect#how-to-run-it-yourself">README run instructions</a>: install the packages, build the processed tables, then run the notebooks.</p>
-
-<h2>What I cut, honestly</h2>
-<p>I cut bills enacted per Congress: no clean, verified per Congress table was secured, so chapter 03 uses vetoes, executive orders, confirmations, and shutdowns instead. I included no House seat map, because it would need district shapefiles and add little to the seat count story. I present district level 2026 race ratings as aggregates only, because individual race ratings change frequently. I cut governor toss-up counts, because sources conflict (5 vs 3). I present no single 2026 prediction, by design. Everything I cut is documented in <a href="https://github.com/jwavalosq/us-elections-midterm-effect/blob/main/BUILD_REPORT.md">BUILD_REPORT.md</a>.</p>
+<h2>What was cut, honestly</h2>
+<p>Bills enacted per Congress was cut: no clean, verified per Congress table was secured, so chapter 03 uses vetoes, executive orders, confirmations, and shutdowns instead. No House seat map is included, because it would need district shapefiles and add little to the seat count story. District level 2026 race ratings are presented as aggregates only, because individual race ratings change frequently. Governor toss-up counts are cut, because sources conflict (5 vs 3). No single 2026 prediction was presented, by design, and the forecasts were not rewritten after the results. Everything cut is documented in <code>BUILD_REPORT.md</code>.</p>
 <p><a class="btn" href="https://github.com/jwavalosq/us-elections-midterm-effect">Explore the full project</a></p>
 
 <footer>
-  <p>Built by Jesus Avalos. Data: MIT Election Lab, official party division tables, FEC, Clerk of the House data via published tables, and attributed October 2026 forecast reports. Methods: national and state panels 1976 to 2024, midterm history 1978 to 2022, pre-election 2026 stakes and scenarios with results pending.</p>
+  <p>Built by Jesus Avalos. First built November 2, 2026, updated December 21, 2026, with the November 3, 2026 results. Data: MIT Election Lab, official party division tables, FEC, Clerk of the House data via published tables, attributed October 2026 forecast reports kept untouched, and 2026 results from Cook Political Report (December 15, 2026), the National Association of Counties analysis following the Associated Press, and the Associated Press final calls of December 12, 2026, as reported. Methods: national and state panels 1976 to 2024, midterm history 1978 to 2026, pre election 2026 stakes, forecasts, and scenarios next to the actual results. The House popular vote is an unofficial tally and turnout is a preliminary estimate until certified totals are published.</p>
   <p>Full methods, sources, and limitations: see <a href="https://github.com/jwavalosq/us-elections-midterm-effect/blob/main/BUILD_REPORT.md">BUILD_REPORT.md</a> in the repo.</p>
 </footer>
 

@@ -78,12 +78,18 @@ It answers three questions in plain words.
    could the November 2026 midterms mean for the rest of the Trump
    administration, which ends on January 20, 2029?
 
-A note on timing. This project was built on November 2, 2026. The midterm
-election is on November 3, 2026, the next day. No November 2026 results exist
-yet. This project does not invent any. Chapter 04 covers what is at stake,
-forecasts from named sources with dates, and scenarios. It also has a
-results section that is clearly labeled as pending, ready to fill in after
-November 3.
+A note on timing. I first built this project on November 2, 2026, the day
+before the midterm election, with forecasts and scenarios and a results
+section labeled as pending. I updated it on December 21, 2026, after the
+November 3, 2026 election, with the results. All races have been called.
+The last House races, the Louisiana runoffs of December 12, 2026, were
+called by the Associated Press for Republicans. State certification is
+largely complete, but the Federal Election Commission has not yet
+published certified national vote totals, so the national House popular
+vote in this project is labeled unofficial and turnout is labeled
+preliminary. The October 2026 forecasts and the pre election scenarios in
+chapter 04 are kept exactly as they were, so you can compare what was
+expected with what actually happened.
 """),
         code(SETUP_CELL),
         md("""
@@ -128,19 +134,21 @@ The full provenance notes live in `data/raw/PROVENANCE.md`.
 | Presidential votes by state | MIT Election Data and Science Lab, Harvard Dataverse, DOI 10.7910/DVN/42MVDX, file president_1976_2024.csv | 1976 to 2024 |
 | Senate votes by state | MIT Election Data and Science Lab, Harvard Dataverse, DOI 10.7910/DVN/PEJ5QU, file senate_1976_2024.tab | 1976 to 2024 |
 | House votes by district | keithpotz/Election-Prediction mirror of the MIT House file, house_1976_2024.csv (the MIT download itself required a guestbook form, so the mirror is used and cross checked) | 1976 to 2024 |
-| Senate party divisions | senate.gov, history party divisions page | 95th to 119th Congress |
-| House party divisions | Wikipedia, Party divisions of United States Congresses, which compiles Clerk of the House data | 95th to 119th Congress |
+| Senate party divisions | senate.gov, history party divisions page, plus the 120th Congress from the 2026 results | 95th to 120th Congress |
+| House party divisions | Wikipedia, Party divisions of United States Congresses, which compiles Clerk of the House data, plus the 120th Congress from the 2026 results | 95th to 120th Congress |
 | Electoral College votes | Federal Election Commission, official presidential general election results | 1976 to 2024 |
-| Voter turnout | University of Florida Election Lab (Michael McDonald), voting eligible population turnout, via Wikipedia | 1980 to 2024, plus midterms 2014, 2018, 2022 |
+| Voter turnout | University of Florida Election Lab (Michael McDonald), voting eligible population turnout, via Wikipedia, plus a preliminary 2026 midterm estimate | 1980 to 2024, plus midterms 2014, 2018, 2022, 2026 |
 | Presidential vetoes | American Presidency Project, presidential vetoes table, data through January 8, 2026 | Carter through Trump second term, in progress |
 | Executive orders | Federal Register disposition tables, via Competitive Enterprise Institute tables | Carter through Biden, plus a provisional Trump second term count |
 | Judicial confirmations | Wikipedia, list of presidents by judicial appointments, Article III judges only | Carter through Biden, plus Trump first term |
 | Federal shutdowns | Congressional Research Service based lists of major shutdowns | 1995 to 2025 |
-| 2026 stakes and forecasts | House and Senate trackers, Cook Political Report and Sabato's Crystal Ball as reported in October 2026, Ballotpedia, Wikipedia | November 2026, pre election |
+| 2026 stakes and forecasts | House and Senate trackers, Cook Political Report and Sabato's Crystal Ball as reported in October 2026, Ballotpedia, Wikipedia | November 2026, pre election record, kept untouched |
+| 2026 results | Cook Political Report, December 15, 2026; National Association of Counties analysis following the Associated Press; Associated Press final calls of December 12, 2026, as reported | November 3, 2026 election, updated December 21, 2026 |
 
 A forecast is a prediction made before the election. A result is what voters
 actually decided. This project never mixes the two. Every forecast in
-chapter 04 is labeled with its source and its date.
+chapter 04 is labeled with its source and its date, and the results that
+replaced the pending section are labeled with their sources and dates too.
 """),
         md("""
 ## Verification checks
@@ -407,6 +415,19 @@ Congress, so a seat that changed hands in a special election or a party
 switch during a Congress can make a start of Congress number differ by a
 seat or two from the election night number. The pattern below is the same
 either way.
+
+**How I count 2026.** The before number is the president party seat count
+in the Congress before the midterm, from the same division tables. The
+119th Congress table shows 219 House Republicans, 215 Democrats, and 1
+vacant seat. The 120th Congress will start with 260 Democrats and 175
+Republicans. So the president party House change is 175 minus 219, which
+is minus 44, while Democrats net plus 45 seats, from 215 to 260. The 2024
+election result itself was 220 Republicans and 215 Democrats, with one
+vacancy at convening in the division table. In the Senate, Republicans
+went from 53 to 44, a change of minus 9. The Democratic caucus went from
+47 (45 Democrats plus 2 independents) to 56 (54 Democrats plus 2
+independents), a gain of 9. The Senate division table counts Democrats
+only in its dem column, so it shows 54, not 56.
 """),
         code(SETUP_CELL),
         code("""
@@ -420,11 +441,17 @@ print(mid[['midterm_year', 'president', 'president_party', 'house_before', 'hous
         md("""
 ## The House: the president's party usually loses seats
 
-This is the most reliable pattern in American midterm elections. In 10 of
-the 12 midterms from 1978 to 2022, the president's party lost House seats.
-The average loss was 21.2 seats, and the median loss was 14 seats. The two
-exceptions are 1998, when Bill Clinton's Democrats gained 5 seats, and
-2002, when George W. Bush's Republicans gained 8 seats.
+This is the most reliable pattern in American midterm elections. In 11 of
+the 13 midterms from 1978 to 2026, the president's party lost House seats.
+The average change was minus 22.92 seats, an average loss of 22.9 seats,
+and the median change was minus 15 seats. The two exceptions are still
+1998, when Bill Clinton's Democrats gained 5 seats, and 2002, when George
+W. Bush's Republicans gained 8 seats. The worst House losses for a
+president party in this window are 2010 at minus 64, 1994 at minus 54,
+and 2026 at minus 44, the third worst. For the record, the historical
+1978 to 2022 finding was 10 losses in 12 midterms, an average loss of
+21.2 seats, and a median loss of 14 seats. Adding 2026 made the average
+penalty bigger, not smaller.
 """),
         code("""
 fig, ax = plt.subplots(figsize=(10, 5))
@@ -433,24 +460,29 @@ ax.bar(mid['midterm_year'].astype(str), mid['house_change'], color=colors)
 ax.axhline(0, color='black', linewidth=1)
 ax.set_ylabel('House seat change for the president party')
 ax.set_xlabel('Midterm year')
-ax.set_title('House seat change for the president party, 1978 to 2022')
+ax.set_title('House seat change for the president party, 1978 to 2026')
 ax.grid(axis='y', alpha=0.3)
 savefig('c02_house_change.png')
 print('Midterms where the president party lost House seats:', (mid['house_change'] < 0).sum(), 'of', len(mid))
 print('Average House change: %.1f seats.' % mid['house_change'].mean())
 print('Median House change: %.1f seats.' % mid['house_change'].median())
 print('Largest House loss: 2010, Democrats lost 64 seats.')
+print('Second largest House loss: 1994, Democrats lost 54 seats.')
+print('Third largest House loss: 2026, Republicans lost 44 seats.')
 print('Largest House gain: 2002, Republicans gained 8 seats.')
 """),
         md("""
 ## The Senate: smaller moves, and three gains
 
 Senate changes are smaller because only about a third of seats are up each
-time, and the map of which seats are up matters a lot. The president's
-party gained Senate seats in 3 of 12 midterms (1982, 2002, 2018), broke even
-in 2 (1998, 2022), and lost seats in 7. The average Senate change was a
-loss of 3.25 seats. The biggest Senate loss was 1994, when Clinton's
-Democrats lost 10 seats.
+time, and the map of which seats are up matters a lot. From 1978 to 2026,
+the president's party gained Senate seats in 3 midterms (1982, 2002,
+2018), broke even in 2 (1998, 2022), and lost seats in 8. The average
+Senate change was minus 3.69 seats. The biggest Senate loss was 1994,
+when Clinton's Democrats lost 10 seats. The 2026 Senate change, minus 9
+for Republicans, ties 2014 as the second biggest Senate loss in the
+window. For the record, the historical 1978 to 2022 finding was 3 gains,
+2 even, and 7 losses, for an average loss of 3.25 seats.
 """),
         code("""
 fig, ax = plt.subplots(figsize=(10, 5))
@@ -459,7 +491,7 @@ ax.bar(mid['midterm_year'].astype(str), mid['senate_change'], color=colors)
 ax.axhline(0, color='black', linewidth=1)
 ax.set_ylabel('Senate seat change for the president party')
 ax.set_xlabel('Midterm year')
-ax.set_title('Senate seat change for the president party, 1978 to 2022')
+ax.set_title('Senate seat change for the president party, 1978 to 2026')
 ax.grid(axis='y', alpha=0.3)
 savefig('c02_senate_change.png')
 print('Senate gains:', (mid['senate_change'] > 0).sum(), '| even:', (mid['senate_change'] == 0).sum(),
@@ -472,7 +504,8 @@ print('Average Senate change: %.2f seats.' % mid['senate_change'].mean())
 Each line is one party's total House seats at the start of each Congress.
 The lines cross when control flips. The big flips are 1994 (Democrats to
 Republicans), 2006 (Republicans to Democrats), 2010 (Democrats to
-Republicans), and 2018 (Republicans to Democrats). Every one of those flips
+Republicans), 2018 (Republicans to Democrats), and 2026 (Republicans to
+Democrats, 260 to 175 in the 120th Congress). Every one of those flips
 happened in a midterm.
 """),
         code("""
@@ -483,7 +516,7 @@ plt.plot(hdiv['start_year'], hdiv['rep'], marker='o', color=REP, label='Republic
 plt.axhline(218, color=GREY, linestyle='--', linewidth=1, label='Majority = 218')
 plt.ylabel('House seats')
 plt.xlabel('Congress start year')
-plt.title('House seats by party, 1977 to 2027')
+plt.title('House seats by party, 1977 to 2029')
 plt.legend()
 plt.grid(alpha=0.3)
 savefig('c02_house_seats_time.png')
@@ -493,10 +526,13 @@ savefig('c02_house_seats_time.png')
 
 The Senate moves more slowly. The lines cross in 1980 (Democrats to
 Republicans), 1986 (Republicans to Democrats), 1994 (Democrats to
-Republicans), 2006 (Republicans to Democrats), and 2014 (Democrats to
-Republicans). The 2001 to 2003 period is the famous 50 to 50 Senate, which
-Democrats controlled after Senator Jim Jeffords left the Republican Party
-and after the vice president's tie breaking vote is counted.
+Republicans), 2006 (Republicans to Democrats), 2014 (Democrats to
+Republicans), and 2026 (Republicans to Democrats). In the 120th Congress
+the chart shows 54 Democrats and 44 Republicans. Add the 2 independents
+who caucus with Democrats and the working Democratic caucus is 56 to 44.
+The 2001 to 2003 period is the famous 50 to 50 Senate, which Democrats
+controlled after Senator Jim Jeffords left the Republican Party and after
+the vice president's tie breaking vote is counted.
 """),
         code("""
 sdiv['start_year'] = sdiv['years'].str.slice(0, 4).astype(int)
@@ -506,7 +542,7 @@ plt.plot(sdiv['start_year'], sdiv['rep'], marker='o', color=REP, label='Republic
 plt.axhline(51, color=GREY, linestyle='--', linewidth=1, label='Majority = 51')
 plt.ylabel('Senate seats')
 plt.xlabel('Congress start year')
-plt.title('Senate seats by party, 1977 to 2027')
+plt.title('Senate seats by party, 1977 to 2029')
 plt.legend()
 plt.grid(alpha=0.3)
 savefig('c02_senate_seats_time.png')
@@ -516,18 +552,26 @@ savefig('c02_senate_seats_time.png')
 
 A president who enters a midterm holding the presidency, the House, and
 the Senate almost always leaves without at least one of them. From 1978 to
-2022, six presidents entered a midterm with a trifecta: Carter in 1978,
-Clinton in 1994, George W. Bush in 2006, Obama in 2010, Trump in 2018, and
-Biden in 2022. Five of the six lost the trifecta in that midterm. The only
-one who kept it was Carter in 1978. And 2002 is the mirror image: George W.
-Bush entered that midterm without a trifecta, because Democrats controlled
-the Senate, and left with one, because Republicans gained the Senate.
+2026, seven presidents entered a midterm with a trifecta: Carter in 1978,
+Clinton in 1994, George W. Bush in 2006, Obama in 2010, Trump in 2018,
+Biden in 2022, and Trump again in 2026. Six of the seven lost the
+trifecta in that midterm. The only one who kept it was Carter in 1978.
+In 2026 Republicans entered with a trifecta and lost both chambers, so
+the government that starts in January 2027 is divided. And 2002 is still
+the mirror image, and still the only midterm that created a trifecta:
+George W. Bush entered that midterm without one, because Democrats
+controlled the Senate, and left with one, because Republicans gained the
+Senate. For the record, the historical 1978 to 2022 finding was six
+trifectas entered and five lost.
 
 ## Turnout in midterms
 
 Midterms draw fewer voters than presidential elections. Voting eligible
 population turnout was 36.7 percent in 2014, 50.1 percent in 2018, and
-46.1 percent in 2022. Compare that with 65.28 percent in the 2020
+46.1 percent in 2022. The preliminary estimate for 2026 is about 49.1
+percent of the voting eligible population, based on University of
+Florida Election Lab reporting. That is a preliminary estimate, not an
+official final figure. Compare that with 65.28 percent in the 2020
 presidential election. Lower turnout is one reason midterm electorates look
 different from presidential electorates, and it is part of why the
 president's party usually struggles.
@@ -535,9 +579,10 @@ president's party usually struggles.
 ## What to take into the next chapter
 
 The midterm penalty is real but it is not a law of nature. It failed in
-1998, 2002, and in the Senate in 2018. The next chapter asks what actually
-changes for a president after a midterm, and how far the numbers can show
-it.
+1998, 2002, and in the Senate in 2018. In 2026 it did not fail. It landed
+harder than average in both chambers, and it flipped both chambers at
+once. The next chapter asks what actually changes for a president after a
+midterm, and how far the numbers can show it.
 """),
     ]
     return cells
@@ -741,17 +786,26 @@ def build_04():
     cells = [
         code(PIP_CELL),
         md("""
-# 04. November 2026: what is at stake, what the forecasts say, and what could happen
+# 04. November 2026: what was at stake, what the forecasts said, and what actually happened
 
-## Read this first: no results exist yet
+## Read this first: this chapter now has results, and the forecasts stay untouched
 
-This chapter was written on November 2, 2026. The election is on November
-3, 2026. **No November 2026 results exist yet, and this chapter contains
-none.** Everything below is either a verified fact about the current
-balance of power, a forecast that is labeled with its source and date, or
-a scenario. A scenario is a description of what could happen under one
-outcome. It is not a prediction, and no scenario in this chapter is
-presented as the expected result.
+I first wrote this chapter on November 2, 2026, the day before the
+election. I updated it on December 21, 2026, with the results of the
+November 3, 2026 election. All races have been called. The last House
+races, the Louisiana runoffs of December 12, 2026, were called by the
+Associated Press for Republicans, Firment in LA-05 and Miguez in LA-06,
+the second one a Republican flip. State certification is largely
+complete. The Federal Election Commission has not yet published certified
+national vote totals, so the national House popular vote below is labeled
+unofficial and turnout is labeled preliminary.
+
+The balance of power facts, the October 2026 forecasts, the polls, and
+the scenarios below are the pre election record, kept as they were. A
+scenario is a description of what could happen under one outcome. It was
+not a prediction when I wrote it, and I have not rewritten it now that
+the outcome is known. The results and the forecast versus actual
+comparison are at the end of the chapter, clearly labeled.
 
 ## The ideas first, in plain words
 
@@ -783,9 +837,9 @@ for _, r in stakes.iterrows():
     print(r['chamber'], ':', r['notes'])
 """),
         md("""
-## The House: all 435 seats, and a 4 seat hill for Democrats
+## The House going in: all 435 seats, and a 4 seat hill for Democrats
 
-As of November 2, 2026, the House has 218 seated Republicans, 214 seated
+As of November 2, 2026, the House had 218 seated Republicans, 214 seated
 Democrats, 1 independent, and 2 vacant seats. The independent is Kevin
 Kiley of California, who left the Republican Party in 2026 but still
 caucuses with Republicans, so the working Republican margin is 219 to 214.
@@ -807,9 +861,9 @@ savefig('c04_house_now.png')
 print('Working margin counting the independent with Republicans: 219 to 214.')
 """),
         md("""
-## The Senate: 35 seats up, and the map favors Republicans
+## The Senate going in: 35 seats up, and the map favored Republicans
 
-Thirty five Senate seats are on the ballot: the 33 regularly scheduled
+Thirty five Senate seats were on the ballot: the 33 regularly scheduled
 Class II seats, plus 2 special elections. The special elections are in
 Florida, for the seat vacated by Marco Rubio and now held by Ashley Moody,
 and in Ohio, for the seat vacated by JD Vance and now held by Jon Husted.
@@ -834,9 +888,9 @@ print('Democrats need a net gain of 4 for a Senate majority.')
 print('Republicans need 19 of the 35 seats up to reach 50 and hold control.')
 """),
         md("""
-## Governorships: 36 states, evenly split
+## Governorships going in: 36 states, evenly split
 
-Thirty six states elect a governor in 2026, 18 currently held by
+Thirty six states elected a governor in 2026, 18 currently held by
 Republicans and 18 by Democrats. Nationally there are 26 Republican
 governors and 24 Democratic governors. Fifteen of the 36 incumbents are
 term limited and cannot run again (6 Democrats, 9 Republicans), so at
@@ -857,9 +911,9 @@ savefig('c04_governors.png')
 print('15 of the 36 incumbents are term limited: 6 Democrats, 9 Republicans.')
 """),
         md("""
-## Forecasts, labeled with source and date
+## Forecasts, labeled with source and date, kept untouched
 
-These are forecasts, not results. Cook Political Report ratings are
+These are pre election forecasts, not results. I kept them exactly as reported in October 2026. Cook Political Report ratings are
 paywalled at the source, so the numbers below are Cook ratings as
 reported by named outlets on the dates shown, not numbers read directly
 from Cook's own pages. The same applies to Sabato's Crystal Ball.
@@ -905,7 +959,7 @@ plt.grid(axis='y', alpha=0.3)
 savefig('c04_cook_senate.png')
 """),
         md("""
-## The national mood: polls as context, not as predictions
+## The national mood before the election: polls as context, not as predictions
 
 Polls measure the mood at a moment in time, and they have margins of
 error. They are context for the forecasts, not substitutes for results.
@@ -931,12 +985,14 @@ tell us who won until they are counted and reported.
 print(polls.to_string(index=False))
 """),
         md("""
-## Scenarios: what each outcome could mean for the rest of the term
+## Scenarios as written before the election: what each outcome could mean
 
 The Trump administration's current term ends on January 20, 2029. The
-scenarios below describe what each outcome could mean for the remaining
-two years. They are written neutrally. None is presented as a prediction,
-and none is presented as better or worse. The same outcome can be
+scenarios below are the pre election scenarios, kept as written. They
+describe what each outcome could mean for the remaining two years. They
+were written neutrally. None was presented as a prediction, and none was
+presented as better or worse. For the record, the outcome that actually
+happened is Scenario D: Democrats took both chambers. The same outcome can be
 described from many angles; this chapter sticks to the mechanics of
 governing: laws, money, confirmations, and oversight, the four channels
 from chapter 03.
@@ -988,34 +1044,132 @@ through the vice president's tie breaking vote. In every case, the
 mechanics are the same: count which party holds each chamber, then apply
 the four channels from chapter 03.
 
-## Results: pending
+## What actually happened: the November 3, 2026 results
 
-**Status as of November 2, 2026: results are pending. The election is on
-November 3, 2026. No results are reported in this section, and no numbers
-appear here.**
+All races have been called. The last House races were the Louisiana
+runoffs of December 12, 2026, called by the Associated Press for
+Republicans: Firment in LA-05 and Miguez in LA-06, a Republican flip.
+State certification is largely complete. The Federal Election Commission
+has not yet published certified national vote totals as of December 21,
+2026, so the national House popular vote below is an unofficial tally
+and turnout is a preliminary estimate. I label both that way every time
+I use them.
 
-After November 3, 2026, fill in this table from official sources (state
-election offices, the Clerk of the House, and the Senate):
+Democrats flipped both chambers. Republicans entered the midterm holding
+a trifecta, the presidency, the House, and the Senate, and lost it. The
+120th Congress that starts in January 2027 will have a Democratic House
+and a Democratic Senate facing a Republican president. That is divided
+government.
 
 | Contest | Result | Source and date |
 |---|---|---|
-| House, Democrats | _to be filled in_ | |
-| House, Republicans | _to be filled in_ | |
-| House, other and vacant | _to be filled in_ | |
-| Senate, Democrats | _to be filled in_ | |
-| Senate, Republicans | _to be filled in_ | |
-| Senate, other | _to be filled in_ | |
-| Governorships, Democrats | _to be filled in_ | |
-| Governorships, Republicans | _to be filled in_ | |
-| Seats that flipped party | _to be filled in_ | |
-| Races decided by recount or runoff | _to be filled in_ | |
+| House | Democrats 260, Republicans 175 | Cook Political Report, December 15, 2026; National Association of Counties analysis following the Associated Press |
+| Senate | Democratic caucus 56 (54 Democrats plus 2 independents caucusing with them), Republicans 44 | Cook Political Report, December 15, 2026; National Association of Counties analysis following the Associated Press |
+| Senate seats up | 35 seats up. Democrats won 22, Republicans won 13. Net Democratic gain of 9 | National Association of Counties analysis following the Associated Press |
+| Senate seats flipped to Democrats | North Carolina, South Carolina, Ohio, Kansas, Maine, Alaska, Mississippi, Texas, Iowa | National Association of Counties analysis following the Associated Press |
+| Governorships | Democrats 30, Republicans 20. Democrats won 24 of the 36 races | National Association of Counties analysis following the Associated Press |
+| House popular vote, unofficial | Democrats 56.3 percent (67,260,538 votes), Republicans 42.1 percent (50,318,121 votes). Unofficial Cook Political Report tally. FEC certified national totals are not yet available | Cook Political Report, December 15, 2026 |
+| Turnout, preliminary | About 49.1 percent of the voting eligible population. Preliminary estimate based on University of Florida Election Lab reporting, not an official final figure | University of Florida Election Lab based reporting |
+| Last races called | Louisiana runoffs, December 12, 2026, called by the Associated Press for Republicans: Firment in LA-05, Miguez in LA-06, a Republican flip | Associated Press final calls of December 12, 2026, as reported |
 
-Also update chapter 02 with a 2026 row in the midterm history table, and
-compare the actual House and Senate changes with the historical averages
-from chapter 02 (House average loss 21.2 seats, Senate average loss 3.25
-seats for the president's party). Do not rewrite the forecasts after the
-fact. Keep the October 2026 forecasts above as they were, so readers can
-see how the forecasts compared with the results.
+Read the seat changes with the counting rule from chapter 02. In the
+House, Republicans went from 219 seats in the 119th Congress division
+table to 175, a change of minus 44 for the president party. Democrats
+went from 215 to 260, a net gain of 45. The 2024 election result itself
+was 220 Republicans and 215 Democrats, with one vacancy at convening in
+the division table, which is why the two numbers differ by one. In the
+Senate, Republicans went from 53 to 44, minus 9, and the Democratic
+caucus went from 47 to 56, plus 9.
+
+Democrats needed a net gain of 4 seats in each chamber. They got far
+more than that in both.
+
+## Forecast versus actual
+
+The October 2026 forecasts above stay untouched. Here is how they
+compared with what actually happened. This is the honest way to keep
+score: do not move the forecast after the fact, just line it up next to
+the result.
+
+In the House, Cook Political Report ratings as reported on October 30,
+2026, put 222 seats in Democratic categories, 195 in Republican
+categories, and 18 in toss-up. Even if every one of those 18 toss-ups
+had gone Democratic, the Democratic total would have been 240. The
+actual result was 260 Democrats. That is 20 seats beyond the all
+toss-ups Democratic case, which means the late movement, or the ratings
+themselves, understated the size of the Democratic win by a wide margin.
+
+In the Senate, Cook Political Report ratings as reported on October 6,
+2026, put 47 seats in Democratic aligned categories, 46 in Republican
+categories, and 7 in toss-up. Even if all 7 toss-ups had gone Democratic,
+the Democratic aligned total would have been 54. The actual Democratic
+caucus is 56, which is 2 seats beyond the all toss-ups Democratic case.
+
+My read, in plain words: the forecasts got the direction right and the
+size wrong. They pointed to a Democratic House and a competitive Senate.
+What voters delivered was a Democratic House of 260 seats and a
+Democratic Senate caucus of 56, bigger than the forecast categories
+allowed for even in the best Democratic case. The generic ballot polls,
+which put Democrats ahead by roughly 8 to 9 points in late October, were
+closer to the unofficial House popular vote margin of 56.3 percent to
+42.1 percent than the seat ratings were to the seat outcome. That is a
+useful lesson in what each tool measures. Polls measure the national
+mood. Ratings sort individual races. In a wave, the mood can move more
+races than the ratings have room for.
+
+Against history, 2026 was a hard midterm for the president party, not a
+normal one. The House change of minus 44 is the third worst in the 1978
+to 2026 window, behind 2010 at minus 64 and 1994 at minus 54. The Senate
+change of minus 9 ties 2014 as the second worst Senate loss in the
+window. And the trifecta pattern held: 7 presidents have now entered a
+midterm with a trifecta since 1978, 6 of them lost it, and only Jimmy
+Carter in 1978 kept his.
+"""),
+        code("""
+# Forecast versus actual, computed from the untouched October 2026
+# forecast table and the December 2026 results.
+cook_house = forecasts[forecasts['forecaster'].str.contains('Oct 30')].iloc[0]
+cook_senate = forecasts[forecasts['chamber'] == 'Senate'].iloc[0]
+
+house_actual_dem = 260
+house_all_tossup_dem = int(cook_house['dem_category'] + cook_house['toss_ups'])
+print('House, Cook as reported Oct 30, 2026: %d Democratic categories, %d Republican categories, %d toss-ups.'
+      % (cook_house['dem_category'], cook_house['rep_category'], cook_house['toss_ups']))
+print('House, if every toss-up had gone Democratic: %d Democrats.' % house_all_tossup_dem)
+print('House, actual result: %d Democrats, 175 Republicans.' % house_actual_dem)
+print('Actual exceeded the all toss-ups Democratic case by %d seats.'
+      % (house_actual_dem - house_all_tossup_dem))
+print()
+senate_actual_caucus = 56
+senate_all_tossup_dem = int(cook_senate['dem_category'] + cook_senate['toss_ups'])
+print('Senate, Cook as reported Oct 6, 2026: %d Democratic aligned, %d Republican, %d toss-ups.'
+      % (cook_senate['dem_category'], cook_senate['rep_category'], cook_senate['toss_ups']))
+print('Senate, if every toss-up had gone Democratic: %d Democratic aligned.' % senate_all_tossup_dem)
+print('Senate, actual result: Democratic caucus %d (54 Democrats plus 2 independents), 44 Republicans.'
+      % senate_actual_caucus)
+print('Actual exceeded the all toss-ups Democratic case by %d seats.'
+      % (senate_actual_caucus - senate_all_tossup_dem))
+print()
+print('Democrats needed a net gain of 4 in each chamber. They gained far more in both.')
+"""),
+        md("""
+## What this means for the rest of the term, in mechanics
+
+The Trump administration's current term ends on January 20, 2029. From
+January 2027, the president faces a Democratic House of 260 to 175 and a
+Democratic Senate caucus of 56 to 44. Using the four channels from
+chapter 03: new administration legislation now needs Democratic votes in
+both chambers, which usually means compromise or stalemate. The budget
+needs a deal between a Democratic Congress and a Republican president.
+Confirmations need nominees acceptable to a Democratic Senate, so they
+will be slower and more contested. Oversight, committee chairs, and
+hearing agendas in both chambers sit with Democrats. The president still
+holds the veto, and executive orders remain available, with the limits
+described in chapter 03: they cannot override a statute, they can be
+challenged in court, and the next president can reverse them.
+
+That is the governing arithmetic. What each side does with it is
+politics, and this project does not predict it.
 """),
     ]
     return cells
@@ -1026,96 +1180,177 @@ def build_05():
     cells = [
         code(PIP_CELL),
         md("""
-# 05. What to watch, and what to update after November 3
+# 05. What happened, and what to watch next
+
+I built this project on November 2, 2026, the day before the election,
+with a results section labeled as pending. I updated it on December 21,
+2026, after every race had been called. This chapter is my closing read:
+what the results say against the history, how the forecasts scored, and
+what I will watch next.
 
 ## Five takeaways
 
-1. **Midterms usually cost the president's party seats.** From 1978 to
-   2022, the president's party lost House seats in 10 of 12 midterms, by an
-   average of 21.2 seats. The Senate moved less, with an average loss of
-   3.25 seats.
-2. **Exceptions matter.** The pattern failed in 1998, 2002, and in the
-   Senate in 2018. A pattern is not a guarantee, and this project never
-   treats it as one.
-3. **Control of a chamber is what changes governing.** Laws, money,
-   confirmations, and oversight all run through the chambers. A midterm
-   changes who holds those levers.
-4. **The 2026 starting point is unusually tight.** Democrats need a net
-   gain of 4 seats in the House and a net gain of 4 seats in the Senate.
-   Small shifts decide control, which is why 18 House toss-ups and 7
-   Senate toss-ups in the October forecasts matter so much.
-5. **Forecasts are not results.** Cook and Sabato disagreed about the
-   House in October 2026. Polls pointed one way by 8 to 9 points on the
-   generic ballot. The results, when they land, are the only numbers that
-   count.
+1. **Midterms usually cost the president's party seats, and 2026 cost a
+   lot.** From 1978 to 2026, the president's party lost House seats in 11
+   of 13 midterms, by an average of 22.9 seats and a median of 15 seats.
+   In 2026 Republicans lost 44 House seats on the division table count,
+   from 219 to 175, the third worst House loss in the window behind 2010
+   (minus 64) and 1994 (minus 54). Democrats netted plus 45 seats, from
+   215 to 260. In the Senate, the average change for the president party
+   is minus 3.69 seats. In 2026 Republicans went from 53 to 44, minus 9,
+   and the Democratic caucus went from 47 to 56.
+2. **Exceptions matter, and 2026 was not one.** The pattern failed in
+   1998, 2002, and in the Senate in 2018. In 2026 it held in both
+   chambers at once, which is rarer than holding in one. Democrats
+   flipped both the House and the Senate.
+3. **Trifectas rarely survive midterms.** Seven presidents have entered a
+   midterm holding the presidency, the House, and the Senate since 1978.
+   Six of the seven lost the trifecta in that midterm. Only Jimmy Carter
+   in 1978 kept his. The only midterm that created a trifecta is still
+   2002. Republicans entered November 2026 with a trifecta and lost both
+   chambers, so the government from January 2027 is divided.
+4. **Control of a chamber is what changes governing.** Laws, money,
+   confirmations, and oversight all run through the chambers. From
+   January 2027, a Democratic House of 260 to 175 and a Democratic Senate
+   caucus of 56 to 44 face a Republican president whose term ends on
+   January 20, 2029. The president keeps the veto and executive orders,
+   with the limits from chapter 03. Everything else needs a deal.
+5. **Forecasts are not results, and this time they understated the
+   result.** Cook Political Report House ratings as reported on October
+   30, 2026, put 222 seats in Democratic categories with 18 toss-ups.
+   Even with every toss-up going Democratic, that is 240. The actual
+   result was 260 Democrats, 20 seats beyond that case. Cook Senate
+   ratings as reported on October 6, 2026, put 47 seats in Democratic
+   aligned categories with 7 toss-ups, so 54 at most. The actual
+   Democratic caucus is 56, 2 seats beyond that case. The forecasts got
+   the direction right and the size wrong. I kept them untouched in
+   chapter 04 so the comparison stays honest.
 
-## How to read the results when they land
+## The numbers behind the result
 
-**Seats called vs seats counted.** News organizations call races when the
-remaining uncounted votes cannot change the outcome. A call is a
-projection, not a certification. Official results come later, from state
-election offices.
+The House popular vote, on the unofficial Cook Political Report tally, is
+Democrats 56.3 percent (67,260,538 votes) and Republicans 42.1 percent
+(50,318,121 votes). That tally is unofficial. The Federal Election
+Commission has not yet published certified national vote totals as of
+December 21, 2026. Turnout is a preliminary estimate of about 49.1
+percent of the voting eligible population, based on University of
+Florida Election Lab reporting. That is preliminary, not an official
+final figure. For comparison, midterm turnout was 50.1 percent in 2018
+and 46.1 percent in 2022.
 
-**Mail and late counted ballots.** Some states count mail ballots that
-arrive after Election Day, and some states take days to count all mail
-ballots. Early leads can change as those ballots are counted. That is a
-normal part of the process, not evidence of a problem on its own.
+In the Senate, 35 seats were up. Democrats won 22 of them and Republicans
+won 13, a net Democratic gain of 9. The seats that flipped to Democrats
+were North Carolina, South Carolina, Ohio, Kansas, Maine, Alaska,
+Mississippi, Texas, and Iowa. In the governorships, Democrats won 24 of
+the 36 races and now hold 30 governorships to 20 for Republicans.
 
-**Runoffs.** If a race has no outright winner under state law, a runoff
-follows. Georgia is the state to watch for this: its Senate races have
-gone to runoffs before, most recently in 2020 and 2022.
+All races have been called. The last House races were the Louisiana
+runoffs of December 12, 2026, called by the Associated Press for
+Republicans: Firment in LA-05 and Miguez in LA-06, a Republican flip.
+State certification is largely complete.
 
-**Recounts.** Very close races can trigger recounts under state law.
-Recounts rarely change outcomes, but they delay final calls.
+## What Democrats needed, what the forecasts showed, and what happened
 
-**Special elections and vacancies.** Seats that become vacant after the
-election are filled by special elections, which can change the balance
-during the Congress. The composition on election night is not always the
-composition that serves the full term.
-
-## What history says on average, next to what is needed in 2026
-
-This chart is context, not a prediction. It puts the historical average
-midterm House loss for the president's party next to the two numbers that
-decide control in 2026: the 1 seat Republicans can afford to lose, and
-the 4 seats Democrats need to gain. If the historical average held,
-Republicans would lose far more than 1 seat. But averages hide wide
-variation, from a gain of 8 seats in 2002 to a loss of 64 seats in 2010,
-and the 2026 forecasts point to a closer race than the average suggests.
+This chart lines up the arithmetic of 2026 in both chambers: the
+majority line, the forecast categories from October 2026, the best
+Democratic case inside those categories if every toss-up had gone
+Democratic, and the actual result. In both chambers, the actual result
+landed beyond the best case the forecast categories allowed for. That is
+the clearest single picture of how big this midterm was.
 """),
         code(SETUP_CELL),
         code("""
-import matplotlib.pyplot as plt
-labels = ['Average midterm House\\nchange, president party\\n(1978 to 2022)',
-          'Seats Republicans can\\nafford to lose in 2026',
-          'Seats Democrats need\\nto gain in 2026']
-values = [-21.2, -1, 4]
-colors = [GREY, REP, DEM]
-plt.figure(figsize=(9, 5))
-plt.bar(labels, values, color=colors)
-plt.axhline(0, color='black', linewidth=1)
-plt.ylabel('House seats')
-plt.title('History on average vs the 2026 arithmetic (context, not a prediction)')
-plt.grid(axis='y', alpha=0.3)
+fig, axes = plt.subplots(1, 2, figsize=(11, 5))
+
+house_labels = ['Cook Democratic\\ncategories\\nOct 30, 2026', 'If all 18 toss-ups\\ngone Democratic', 'Actual result\\n2026']
+house_values = [222, 240, 260]
+axes[0].bar(house_labels, house_values, color=[GREY, '#f4b400', DEM])
+axes[0].axhline(218, color='black', linestyle='--', linewidth=1, label='House majority = 218')
+axes[0].set_ylabel('Democratic House seats')
+axes[0].set_title('House: forecast categories vs actual')
+axes[0].set_ylim(0, 300)
+axes[0].legend()
+axes[0].grid(axis='y', alpha=0.3)
+for i, v in enumerate(house_values):
+    axes[0].text(i, v + 6, str(v), ha='center', fontweight='bold')
+
+senate_labels = ['Cook Democratic\\naligned\\nOct 6, 2026', 'If all 7 toss-ups\\ngone Democratic', 'Actual caucus\\n2026']
+senate_values = [47, 54, 56]
+axes[1].bar(senate_labels, senate_values, color=[GREY, '#f4b400', DEM])
+axes[1].axhline(51, color='black', linestyle='--', linewidth=1, label='Senate majority = 51')
+axes[1].set_ylabel('Democratic aligned Senate seats')
+axes[1].set_title('Senate: forecast categories vs actual')
+axes[1].set_ylim(0, 65)
+axes[1].legend()
+axes[1].grid(axis='y', alpha=0.3)
+for i, v in enumerate(senate_values):
+    axes[1].text(i, v + 1.2, str(v), ha='center', fontweight='bold')
+
+plt.tight_layout()
 savefig('c05_history_vs_2026.png')
-print('Average House change 1978 to 2022: -21.2 seats.')
-print('Republicans can afford a net loss of 1 seat and still hold 218.')
-print('Democrats need a net gain of 4 seats to reach 218.')
+print('House: Cook Oct 30, 2026 categories 222 Democratic, 195 Republican, 18 toss-ups.')
+print('All toss-ups Democratic would have been 240. Actual: 260 Democrats, 175 Republicans.')
+print('Actual exceeded the all toss-ups Democratic case by 20 seats.')
+print('Senate: Cook Oct 6, 2026 categories 47 Democratic aligned, 46 Republican, 7 toss-ups.')
+print('All toss-ups Democratic would have been 54. Actual Democratic caucus: 56.')
+print('Actual exceeded the all toss-ups Democratic case by 2 seats.')
+print('Democrats needed a net gain of 4 in each chamber and got far more in both.')
 """),
         md("""
-## What to update after November 3, 2026
+## How I read these results
 
-1. Fill in the results table in chapter 04 from official sources.
-2. Add a 2026 row to the midterm history table in chapter 02, with the
-   actual House and Senate changes for the president's party, and whether
-   the trifecta survived or broke.
-3. Recompute the averages in chapter 02 with 2026 included, and note
-   whether 2026 fits the pattern or joins the exceptions.
-4. Update the charts in chapters 02 and 04 with the final seat counts.
-5. Keep the October 2026 forecasts untouched, so the project stays an
-   honest record of what was known before the election.
-6. If any race goes to a runoff or recount, note it separately and update
-   the totals when the runoff or recount is certified.
+**Calls are not certifications, and both matter.** News organizations
+call races when the remaining uncounted votes cannot change the outcome.
+Official results come from state election offices. As of December 21,
+2026, all races have been called and state certification is largely
+complete, so the seat counts in this project are final as calls and
+nearly final as certifications. The one national number still missing
+is the certified national House popular vote from the Federal Election
+Commission, which is why I label the Cook tally unofficial.
+
+**Runoffs decided the last seats.** The final House races were not
+decided on November 3. They were the Louisiana runoffs of December 12,
+2026, and both went to Republicans. A midterm is not fully counted until
+the runoffs are done, and this one is a clean example.
+
+**The composition can still move.** Seats that become vacant after the
+election are filled by special elections, and members sometimes switch
+parties. The 120th Congress starts at 260 to 175 in the House and a 56
+to 44 Democratic caucus in the Senate. That is the starting point, not a
+guarantee for the full two years.
+
+## What I updated on December 21, 2026
+
+1. I filled in the results in chapter 04, with sources and dates, and
+   replaced the pending table.
+2. I added a 2026 row to the midterm history table in chapter 02:
+   president party House change minus 44, Senate change minus 9,
+   trifecta entered and lost, preliminary turnout about 49.1 percent.
+3. I recomputed the headlines for 1978 to 2026, 13 midterms, and kept
+   the 1978 to 2022 findings labeled as historical where they appear.
+4. I added the 120th Congress to the House and Senate division tables:
+   House 260 Democrats and 175 Republicans, Senate 54 Democrats, 44
+   Republicans, and 2 independents.
+5. I regenerated the chapter 02 seat change and seat history charts and
+   the chapter 05 chart so 2026 shows in the data, not just in the text.
+6. I kept the October 2026 forecasts, polls, stakes, and scenarios
+   untouched, so the project stays an honest record of what was known
+   before the election, next to what actually happened.
+
+## What to watch next
+
+1. The Federal Election Commission certified national vote totals, to
+   replace the unofficial House popular vote tally with a certified one.
+2. The final University of Florida Election Lab turnout figure, to
+   replace the preliminary estimate of about 49.1 percent.
+3. The 120th Congress convening in January 2027: leadership, committee
+   chairs, and the first budget and confirmation fights under divided
+   government.
+4. Special elections and vacancies during the 120th Congress, which can
+   move the 260 to 175 and 56 to 44 starting balances.
+5. The 2028 cycle, where the question flips: the president party penalty
+   will be tested again, this time with Democrats defending the gains
+   they just made.
 
 ## Where the numbers came from
 
@@ -1129,19 +1364,25 @@ American Presidency Project. Executive orders come from the Federal
 Register. Judicial confirmations use one consistent list and say which
 one. Shutdowns follow Congressional Research Service based lists.
 Forecasts are attributed to Cook Political Report and Sabato's Crystal
-Ball with dates, as reported in October 2026. Where sources disagreed or
-a dataset had a known gap, the project says so instead of smoothing it
-over.
+Ball with dates, as reported in October 2026. The 2026 results come from
+Cook Political Report, December 15, 2026, the National Association of
+Counties analysis following the Associated Press, and the Associated
+Press final calls of December 12, 2026, as reported. Where sources
+disagreed or a dataset had a known gap, the project says so instead of
+smoothing it over.
 
 ## A closing note
 
 Elections are how voters hire and fire their representatives. Midterms
 are the midterm review: halfway through a president's term, voters get to
-grade the work so far, and they usually grade harshly. The numbers in
-this project show that pattern, its exceptions, and its consequences. The
-November 2026 results will add one more row to the table. Whatever that
-row says, the method stays the same: count the votes, count the seats,
-and say what changed, plainly.
+grade the work so far, and they usually grade harshly. When I built this
+project, the honest sentence was that no results existed yet. Now they
+do, and they say something clear. The president party lost 44 House seats
+and 9 Senate seats, lost both chambers, and lost the trifecta, in a
+midterm bigger than the forecast categories allowed for. The pattern in
+this project held. The size surprised even the forecasters. The method
+stays the same either way: count the votes, count the seats, keep the
+forecasts honest, and say what changed, plainly.
 """),
     ]
     return cells

@@ -1,7 +1,9 @@
 # Data provenance
 
 Every raw file used by this project, where it came from, and what was
-done with it. Accessed November 2, 2026, unless noted otherwise.
+done with it. Accessed November 2, 2026, unless noted otherwise. The
+November 2026 results section at the end of this file was added in the
+December 21, 2026 update.
 
 ## Downloaded files
 
@@ -61,7 +63,12 @@ division table gaps are 0 to 4 seats in all other years.
 
 Source: senate.gov, history party divisions page
 (senate.gov/history/partydiv.htm). Start of Congress counts, 95th to
-119th Congress. Used for Senate before and after every midterm.
+119th Congress. Used for Senate before and after every midterm. The
+120th Congress row (54 Democrats, 44 Republicans, 2 other, 0 vacant,
+majority D) comes from the November 2026 results section below. The dem
+column counts Democrats only and excludes the 2 independents, matching
+the existing column convention, so the Democratic caucus is 54 plus 2,
+which is 56.
 
 ### House party divisions
 
@@ -69,7 +76,9 @@ Source: Wikipedia, "Party divisions of United States Congresses", which
 compiles Clerk of the House data. Snapshot per Congress, 95th to 119th.
 Used for House before and after every midterm. The House Clerk's own
 party division page returned HTTP 403 during the build and was not
-retried.
+retried. The 120th Congress row (260 Democrats, 175 Republicans, 0
+other, 0 vacant, majority D) comes from the November 2026 results
+section below.
 
 Note on the 119th Congress: the division table snapshot shows 215
 Democrats, 219 Republicans, 1 vacant. The current composition used in
@@ -97,7 +106,10 @@ States presidential elections". Presidential: 1980 58.49, 1984 55.25,
 1988 52.76, 1992 58.22, 1996 51.73, 2000 54.24, 2004 60.13, 2008 61.60,
 2012 58.05, 2016 59.18, 2020 65.28, 2024 64.30 (provisional estimate,
 March 2, 2026). Midterm: 2014 36.7, 2018 50.1, 2022 46.1 (Election Lab
-version 1.4 series). Vintage note: other versions of the 2020 series
+version 1.4 series), and 2026 about 49.1, a preliminary estimate based
+on University of Florida Election Lab reporting, added December 21,
+2026. The 2026 figure is preliminary, not an official final figure, and
+is labeled that way in the project. Vintage note: other versions of the 2020 series
 report 65.99 or 66.4 percent. This project uses one series (the Wikipedia
 table values) consistently and does not mix vintages.
 
@@ -143,7 +155,7 @@ December 2018 to January 2019 shutdown is commonly reported as 35 days;
 CRS counts 34 full days without budget authority. This project uses 35,
 the commonly reported figure, and says so.
 
-## November 2026 stakes and forecasts
+## November 2026 stakes and forecasts (pre election record, kept untouched)
 
 ### Current composition, as of November 2, 2026
 
@@ -189,10 +201,97 @@ percent. Trump job approval, RealClearPolitics average, October 26,
 51 million early ballots cast as of November 2, 2026, per a tracker
 covering 47 states.
 
+## November 2026 results (added December 21, 2026)
+
+Status, stated plainly: all races have been called. State certification
+is largely complete. The Federal Election Commission has not yet
+published certified national vote totals as of December 21, 2026. The
+national House popular vote below is therefore an unofficial tally, and
+turnout is a preliminary estimate. Both are labeled that way everywhere
+they appear in this project.
+
+### Final seat counts
+
+- House: Democrats 260, Republicans 175. Democrats flipped the chamber.
+- Senate: Democratic caucus 56, made up of 54 Democrats plus 2
+  independents caucusing with them, Republicans 44. Democrats flipped
+  the chamber. In `senate_division.csv` the 120th Congress row is
+  54, 44, 2, 0, D, because the dem column excludes independents. In
+  `house_division.csv` the 120th Congress row is 260, 175, 0, 0, D.
+- Republicans entered the midterm holding a trifecta (presidency, House,
+  and Senate) and lost it.
+- Senate seats up: 35. Democrats won 22, Republicans won 13. Net
+  Democratic gain of 9. The seats that flipped to Democrats were North
+  Carolina, South Carolina, Ohio, Kansas, Maine, Alaska, Mississippi,
+  Texas, and Iowa.
+- Governorships: Democrats 30, Republicans 20. Democrats won 24 of the
+  36 races.
+- Last races called: the Louisiana House runoffs of December 12, 2026,
+  called by the Associated Press for Republicans. Firment won LA-05 and
+  Miguez won LA-06, a Republican flip.
+
+### Popular vote and turnout, with caveats
+
+- House popular vote, unofficial Cook Political Report tally: Democrats
+  56.3 percent (67,260,538 votes), Republicans 42.1 percent (50,318,121
+  votes). FEC certified national totals are not yet available as of
+  December 21, 2026. Label: unofficial.
+- Turnout: preliminary estimate of about 49.1 percent of the voting
+  eligible population, based on University of Florida Election Lab
+  reporting. Label: preliminary, not official. This is the 2026 value in
+  the `vep_turnout_pct` column of `midterm_history.csv`.
+
+### Counting convention for the 2026 midterm row
+
+`midterm_history.csv` defines house_before and senate_before as the
+president party seats in the Congress before the midterm, per the
+division tables. The 119th Congress division table shows House
+Republicans 219, Democrats 215, and 1 vacant, and Senate Republicans 53,
+Democrats 45, and 2 other. The 2026 row is therefore: 2026, Donald
+Trump, R, 219, 175, -44, 53, 44, -9, True, False, 49.1. Note the two
+ways to state the House change: the president party change is minus 44
+(219 to 175), while Democrats net plus 45 (215 to 260). The 2024
+election result itself was Republicans 220, Democrats 215, with one
+vacancy at convening in the division table. In the Senate, the
+Democratic caucus went from 47 (45 plus 2) to 56 (54 plus 2), a gain of
+9, matching the Republican change of minus 9.
+
+### Forecast versus actual (forecasts kept untouched)
+
+The October 2026 forecasts in `forecasts_2026.csv` were not changed in
+this update. For comparison: Cook Political Report House ratings as
+reported October 30, 2026, were 222 Democratic categories, 195
+Republican categories, and 18 toss-ups. Even if all 18 toss-ups had gone
+Democratic, the total would have been 240. The actual result, 260
+Democrats, exceeded that case by 20 seats. Cook Political Report Senate
+ratings as reported October 6, 2026, were 47 Democratic aligned, 46
+Republican, and 7 toss-ups. Even if all 7 toss-ups had gone Democratic,
+the total would have been 54. The actual Democratic caucus, 56,
+exceeded that case by 2 seats. Democrats needed a net gain of 4 in each
+chamber and got far more in both.
+
+### Sources for the 2026 results
+
+- Cook Political Report, December 15, 2026:
+  https://www.cookpolitical.com/analysis/national/national-politics/how-far-will-democratic-waters-recede-next-cycle
+- National Association of Counties (NACo) 2026 midterm elections
+  analysis, following the Associated Press:
+  https://www.naco.org/news/naco-2026-midterm-elections-analysis
+- Associated Press final calls of December 12, 2026, as reported:
+  https://political.org/explained/2026-midterm-elections/
+- Turnout and popular vote caveats:
+  https://www.realinstitutoelcano.org/en/analyses/the-2026-us-midterms-a-political-rejection-of-trump-but-not-a-permanent-realignment/
+  and
+  https://candiddragon.com/2026-blue-wave-what-it-tells-us-about-2028/
+
 ## What was not used
 
 - The House Clerk's own party division page: HTTP 403, not retried.
 - Bills enacted (public laws) per Congress: no clean verified table was
   secured. Cut, and documented in BUILD_REPORT.md.
-- Any November 2026 result: none exists as of November 2, 2026, and none
-  is presented.
+- Any November 2026 result in the original November 2, 2026 build: none
+  existed then, and none was presented. Results were added only in the
+  December 21, 2026 update documented above.
+- FEC certified national vote totals for 2026: not yet published as of
+  December 21, 2026. The unofficial Cook tally is used and labeled
+  unofficial until certified totals exist.
