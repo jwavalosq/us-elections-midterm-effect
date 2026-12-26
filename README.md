@@ -1,6 +1,6 @@
 # US Elections: The Midterm Effect
 
-A beginner friendly data story about how American elections work, what
+A beginner-friendly data story about how American elections work, what
 midterm elections do to a president, and what the November 2026 midterms
 did to the rest of the Trump administration, which ends on
 January 20, 2029.
